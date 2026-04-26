@@ -1,0 +1,47 @@
+create table STUDENT (
+     StuID varchar (4) not  null,
+     StuName  char (20) not null,
+    Class char (20) not null,
+     Email char (20) not null,
+     primary key (StuID));
+
+create table CLUB (
+     Clubid varchar (4) not null primary key,
+     Club_Name char (20) not null,
+     LOcartion char (20) not null,
+     TeacherID varchar (4) not null);
+
+
+
+
+create table JOINS (
+     StuID  varchar(4) not null,
+     Clubid varchar (4) not null,
+     Primary key (StuID,Clubid),
+     foreign key (StuID) references  STUDENT (StuID),
+     FOREIGN KEY (Clubid) REFERENCES CLUB (Clubid));
+
+
+
+
+
+Create  table EVENT(
+     EventID varchar (4) not null,
+     EName char (20) not null,
+    Clubid varchar (4) not null,
+     StartDate Date not null,
+     EndDate date not null,
+     primary key (EventID),
+      FOREIGN KEY (Clubid) REFERENCES CLUB (Clubid));
+
+
+
+CREATE table PARTICIPATES (
+      StuID varchar (4) not null,
+     EventID varchar (4)  not null,
+      role char (20 ) not null,
+     primary key (StuID,EventID),
+    foreign key (StuID) references  STUDENT (StuID),
+    foreign key (EventID) references EVENT (EventID));
+
+
